@@ -1,53 +1,14 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
 import { Calendar, ArrowRight, Users, Shuffle, LayoutGrid } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 import { ScheduleMakerTool } from '@/components/schedule/ScheduleMakerTool';
 
 const ElementarySchedule = () => {
-  useEffect(() => {
-    document.title = 'Classroom Schedule Maker for Elementary Teachers (Free Tool) | ClassroomBuilder';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Create a classroom schedule in seconds. Free elementary schedule maker with drag-and-drop editing, printable layouts, and no login required.');
-    setMeta('keywords', 'classroom schedule maker elementary, elementary class schedule template, daily classroom schedule for teachers, school schedule generator');
-    setMeta('og:title', 'Classroom Schedule Maker for Elementary Teachers — ClassroomBuilder', 'property');
-    setMeta('og:description', 'Free elementary classroom schedule maker. Drag-and-drop, printable, no login. Built for real classrooms.', 'property');
-    setMeta('og:type', 'website', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/classroom-schedule-maker-elementary', 'property');
-    setMeta('twitter:title', 'Classroom Schedule Maker for Elementary Teachers — ClassroomBuilder');
-    setMeta('twitter:description', 'Free elementary classroom schedule maker. Drag-and-drop, printable, no login.');
-
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Can I print my classroom schedule?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export your schedule as a high-resolution PNG to print as a poster, glue into a planner, or display on your classroom screen." } },
-        { "@type": "Question", "name": "Can I edit my schedule later?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click any class block to edit the time, subject, room, or color. You can also click empty grid slots to add a new block instantly." } },
-        { "@type": "Question", "name": "Does this work for different grade levels?", "acceptedAnswer": { "@type": "Answer", "text": "It is optimized for elementary classrooms (K–5) but works for any grade — middle school, high school, homeschool, or specials teachers who rotate rooms." } },
-        { "@type": "Question", "name": "Is this tool really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free. No login, no email, no payment, no watermark on exports." } },
-        { "@type": "Question", "name": "Can I share my schedule with a sub or co-teacher?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the Share button to copy a link that loads your exact schedule on any device — perfect for sub plans." } }
-      ]
-    });
-    document.head.appendChild(ld);
-    return () => {
-      document.head.removeChild(ld);
-      document.title = 'ClassroomBuilder — Free Tools for Students & Teachers';
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/blog/classroom-schedule-maker-elementary" />
       <AppHeader />
 
       <main className="container mx-auto px-4 py-6 max-w-6xl">
@@ -59,7 +20,7 @@ const ElementarySchedule = () => {
             <h1 className="text-3xl font-bold sm:text-4xl">Classroom Schedule Maker for Elementary Teachers</h1>
           </div>
           <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed text-sm">
-            Create a clear, structured classroom schedule in minutes. This free tool helps elementary teachers plan their day, organize subjects, and keep students on track — without messy spreadsheets or templates. Drag-and-drop editing, color-coded blocks, printable PNG export. No login required.
+            Create a clear, structured classroom schedule in minutes. This free tool helps elementary teachers plan their day, organize subjects, and keep students on track — without messy spreadsheets or templates. Click any time slot to add a block, color-code subjects, then print it or put it in your calendar. No login required.
           </p>
         </header>
 
@@ -88,7 +49,7 @@ const ElementarySchedule = () => {
               <li>Click <strong>Add Class</strong> (or click any empty grid slot) and enter your subject — Math, Reading, Recess, Specials, etc.</li>
               <li>Set the time block and select which days of the week it repeats.</li>
               <li>Pick a color so students can recognize each subject at a glance.</li>
-              <li>Drag-edit by clicking blocks to fine-tune times or change rooms.</li>
+              <li>Click any block to fine-tune its times or change the room.</li>
               <li>Click <strong>Export</strong> to download a printable PNG — or <strong>Share</strong> to send a link to a sub or co-teacher.</li>
             </ol>
           </div>
@@ -117,7 +78,7 @@ const ElementarySchedule = () => {
             <ul className="list-disc list-inside space-y-2">
               <li><strong>No login required</strong> — start instantly</li>
               <li><strong>Built for real classrooms</strong> — not generic calendar templates</li>
-              <li><strong>Drag-and-drop editing</strong> for fast adjustments</li>
+              <li><strong>Click-to-add blocks</strong>: click any empty time slot to add a subject there</li>
               <li><strong>Works on any device</strong> — laptop, tablet, smartboard</li>
               <li><strong>Printable PNG export</strong> in one click</li>
               <li><strong>Color-coded blocks</strong> students can read from across the room</li>
@@ -199,11 +160,6 @@ const ElementarySchedule = () => {
         </section>
       </main>
 
-      <footer className="border-t py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} ClassroomBuilder. Built for students, by students.</p>
-        </div>
-      </footer>
     </div>
   );
 };

@@ -4,53 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>ClassroomBuilder — Free Tools for Students & Teachers</title>
-    <meta name="description" content="Free classroom tools for students and teachers. Build color-coded schedules, generate random groups, and more — no sign-up required.">
-    <meta name="author" content="ClassroomBuilder" />
-    <meta name="keywords" content="classroom tools, student tools, teacher tools, schedule maker, group generator, free education tools" />
-    <link rel="canonical" href="https://www.classroombuilder.com" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="ClassroomBuilder — Free Tools for Students & Teachers">
-    <meta property="og:description" content="Free classroom tools for students and teachers. Build schedules, generate groups, and more — no sign-up required.">
-    <meta property="og:url" content="https://www.classroombuilder.com" />
-    <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5e949ff-46fa-4f56-abc7-15e0feb937e3/id-preview-c6d07e1d--44d96ae3-75df-4d91-a2fb-8592d009cdc2.lovable.app-1771833593795.png">
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ClassroomBuilder — Free Tools for Students & Teachers">
-    <meta name="twitter:description" content="Free classroom tools for students and teachers. Build schedules, generate groups, and more — no sign-up required.">
-    <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5e949ff-46fa-4f56-abc7-15e0feb937e3/id-preview-c6d07e1d--44d96ae3-75df-4d91-a2fb-8592d009cdc2.lovable.app-1771833593795.png">
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "ClassroomBuilder",
-      "url": "https://www.classroombuilder.com",
-      "description": "Free classroom tools for students and teachers. Build schedules, generate groups, and more.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.classroombuilder.com/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
+    <!--
+      Title, description, canonical, Open Graph and JSON-LD for every page are written into static HTML at
+      build time by scripts/postbuild-seo.mjs (copy lives in src/seo/routes.json) and kept current during
+      client-side navigation by <Seo />. Defaults below are only used by the dev server.
+    -->
+    <title>ClassroomBuilder: Free Class Schedule Maker &amp; Teacher Tools</title>
+    <meta name="description" content="Free tools for students and teachers: a class schedule maker with calendar export, random group generator, name picker and seating chart. No sign-up." />
   </head>
 
   <body>
     <div id="root"></div>
-    <!-- GitHub Pages SPA redirect handler -->
-    <script>
-      (function(l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search.slice(1).split('&').map(function(s) {
-            return s.replace(/~and~/g, '&')
-          }).join('?');
-          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
-        }
-      }(window.location));
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

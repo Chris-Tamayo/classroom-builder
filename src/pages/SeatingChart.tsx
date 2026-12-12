@@ -12,6 +12,7 @@ import { motion } from 'framer-motion';
 import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 
 
 // ── Fisher-Yates Shuffle ──
@@ -33,47 +34,6 @@ interface Seat {
 
 
 const SeatingChart = () => {
-  useEffect(() => {
-    document.title = 'Free Seating Chart Generator (Classroom Layout Tool) | ClassroomBuilder';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Create a classroom seating chart in seconds. Free seating chart generator for teachers with drag-and-drop editing, randomization, and PNG export. No login required.');
-    setMeta('keywords', 'seating chart generator, classroom seating chart maker, seating chart template, desk layout generator, student seating chart tool');
-    setMeta('og:title', 'Free Seating Chart Generator — ClassroomBuilder', 'property');
-    setMeta('og:description', 'Create a classroom seating chart in seconds. Drag-and-drop editing, randomization, and PNG export — 100% free.', 'property');
-    setMeta('og:type', 'website', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/seating-chart-generator', 'property');
-    setMeta('twitter:title', 'Free Seating Chart Generator — ClassroomBuilder');
-    setMeta('twitter:description', 'Create a classroom seating chart in seconds. Drag-and-drop editing, randomization, and PNG export — 100% free.');
-
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Is this seating chart generator free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, completely free. No sign-up, no ads, no limits." } },
-        { "@type": "Question", "name": "Can I drag students between seats?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! After generating, drag any student to swap seats. You can also lock specific students in place before randomizing." } },
-        { "@type": "Question", "name": "How do I export my seating chart?", "acceptedAnswer": { "@type": "Answer", "text": "Click the Export button to download a high-resolution PNG image, or use Copy to get a text version for pasting into documents." } },
-        { "@type": "Question", "name": "What if I have more students than seats?", "acceptedAnswer": { "@type": "Answer", "text": "The tool will show a warning and assign as many students as possible. Increase your rows or columns to add more seats." } },
-        { "@type": "Question", "name": "Can I lock a student in a specific seat?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — click the lock icon on any seat to keep that student in place when you hit Randomize." } },
-      ]
-    });
-    document.head.appendChild(ld);
-
-    return () => {
-      document.head.removeChild(ld);
-      document.title = 'ClassroomBuilder — Free Tools for Teachers & Students';
-    };
-  }, []);
-
   const [namesInput, setNamesInput] = useState('');
   const [rows, setRows] = useState(5);
   const [cols, setCols] = useState(6);
@@ -299,6 +259,7 @@ const SeatingChart = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/seating-chart-generator" />
       <AppHeader
         actions={
           generated ? (

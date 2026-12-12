@@ -1,53 +1,13 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
 import { Users, ArrowRight, Calendar, Shuffle, LayoutGrid } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 
 const NoRepeatGroupGenerator = () => {
-  useEffect(() => {
-    document.title = 'Random Group Generator with No Repeat Pairs (Free Tool) | ClassroomBuilder';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Generate random student groups with no repeat pairs. Free tool that tracks pairing history so the same two students never end up together twice. Built for teachers.');
-    setMeta('keywords', 'random group generator no repeat, no repeat pairs group maker, avoid repeat pairs student groups, unique grouping tool for teachers');
-    setMeta('og:title', 'Random Group Generator with No Repeat Pairs — ClassroomBuilder', 'property');
-    setMeta('og:description', 'Stop pairing the same students together. Generate truly varied groups with automatic pair-avoidance tracking.', 'property');
-    setMeta('og:type', 'article', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/blog/random-group-generator-no-repeat', 'property');
-    setMeta('twitter:title', 'Random Group Generator with No Repeat Pairs — ClassroomBuilder');
-    setMeta('twitter:description', 'Stop pairing the same students together. Generate truly varied groups with automatic pair-avoidance tracking.');
-
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "How does the no-repeat pairs feature work?", "acceptedAnswer": { "@type": "Answer", "text": "The tool stores a history of which students have been paired together in previous rounds. When generating new groups, it runs multiple shuffles and selects the arrangement with the fewest repeated pairs." } },
-        { "@type": "Question", "name": "How many rounds of history does it track?", "acceptedAnswer": { "@type": "Answer", "text": "The tool tracks up to 20 rounds of pairing history in your browser's local storage. You can clear the history at any time." } },
-        { "@type": "Question", "name": "Will students ever repeat pairs?", "acceptedAnswer": { "@type": "Answer", "text": "With small classes, the tool can avoid repeats for many rounds. With larger classes, repeats become mathematically unavoidable eventually, but the tool always minimizes them." } },
-        { "@type": "Question", "name": "Is the pair history saved between sessions?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. History is saved in your browser's local storage, so it persists even after you close the tab. Clear it anytime with the Reset History button." } },
-        { "@type": "Question", "name": "Can I still drag students between groups after generating?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. After generating, drag and drop any student to a different group. The tool records the final arrangement, not the initial shuffle." } },
-        { "@type": "Question", "name": "Does this work for pair work (groups of 2)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — and pair work is where no-repeat tracking matters most. Set the group size to 2 and the tool will ensure different partners each round." } }
-      ]
-    });
-    document.head.appendChild(ld);
-    return () => {
-      document.head.removeChild(ld);
-      document.title = 'ClassroomBuilder — Free Tools for Students & Teachers';
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/blog/random-group-generator-no-repeat" />
       <AppHeader />
 
       <main className="container mx-auto px-4 py-10 max-w-3xl">
@@ -289,11 +249,6 @@ const NoRepeatGroupGenerator = () => {
         </div>
       </main>
 
-      <footer className="border-t py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} ClassroomBuilder. Built for students, by students.</p>
-        </div>
-      </footer>
     </div>
   );
 };

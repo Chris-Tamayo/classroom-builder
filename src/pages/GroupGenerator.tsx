@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 
 // ── Fisher-Yates Shuffle ──────────────────────────
 function fisherYatesShuffle<T>(arr: T[]): T[] {
@@ -100,50 +101,6 @@ const GroupGenerator = () => {
   const [countInput, setCountInput] = useState('2');
   const [groups, setGroups] = useState<string[][] | null>(null);
 
-  // SEO meta tags
-  useEffect(() => {
-    document.title = 'Random Group Generator for Teachers (Free Student Group Maker)';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Free random group generator for teachers. Instantly split your class list into fair, randomized groups with smart pair avoidance, drag-and-drop editing, and CSV export. No sign-up required.');
-    setMeta('keywords', 'random group generator for teachers, student group maker, classroom group generator, team generator for teachers, random group creator, group randomizer');
-    setMeta('og:title', 'Random Group Generator for Teachers (Free Student Group Maker)', 'property');
-    setMeta('og:description', 'Split student names into random groups instantly. Smart pair avoidance, drag-and-drop, CSV export — 100% free for teachers.', 'property');
-    setMeta('og:type', 'website', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/random-group-generator', 'property');
-    setMeta('twitter:title', 'Random Group Generator for Teachers (Free Student Group Maker)');
-    setMeta('twitter:description', 'Split student names into random groups instantly. Smart pair avoidance, drag-and-drop, CSV export — 100% free for teachers.');
-
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Is this random group generator really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, completely free with no hidden fees, no sign-up, and no ads. ClassroomBuilder is built for teachers who need fast, reliable tools without the hassle." } },
-        { "@type": "Question", "name": "Is my student data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. All names are processed entirely in your browser using JavaScript. Nothing is sent to a server — your student data stays on your device and is never stored or shared." } },
-        { "@type": "Question", "name": "How does pair avoidance work?", "acceptedAnswer": { "@type": "Answer", "text": "Each time you generate groups, the tool saves which students were paired together in your browser's local storage (up to the last 20 sessions). On subsequent generations, it runs multiple shuffle attempts and picks the arrangement with the fewest repeated pairs." } },
-        { "@type": "Question", "name": "Can I edit groups after generating?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! After generating, you can drag and drop any student between groups. This is useful for accommodating special needs, separating certain students, or balancing skill levels." } },
-        { "@type": "Question", "name": "How many students can I add?", "acceptedAnswer": { "@type": "Answer", "text": "There is no hard limit. The tool works well with typical class sizes (10–40 students) and can handle much larger lists. Performance remains fast since everything runs locally." } },
-        { "@type": "Question", "name": "Can I use this for teams, not just classrooms?", "acceptedAnswer": { "@type": "Answer", "text": "Of course! While designed for teachers, this random group generator works great for team-building events, workshop breakout groups, sports teams, or any situation where you need to split people into random groups." } },
-        { "@type": "Question", "name": "What's the difference between 'Number of groups' and 'People per group'?", "acceptedAnswer": { "@type": "Answer", "text": "'Number of groups' lets you set exactly how many groups you want. 'People per group' lets you set the minimum group size, and the tool calculates how many groups that creates." } }
-      ]
-    });
-    document.head.appendChild(ld);
-
-    return () => {
-      document.head.removeChild(ld);
-      document.title = 'ClassroomBuilder — Free Tools for Teachers & Students';
-    };
-  }, []);
-
   const names = namesInput
     .split('\n')
     .map(n => n.trim())
@@ -215,6 +172,7 @@ const GroupGenerator = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/random-group-generator" />
       <AppHeader />
 
       <main className="container mx-auto px-4 py-8 max-w-4xl">

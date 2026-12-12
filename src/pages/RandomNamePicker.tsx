@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 
 // ── Fisher-Yates Shuffle ──────────────────────────
 function fisherYatesShuffle<T>(arr: T[]): T[] {
@@ -69,74 +70,6 @@ const RandomNamePicker = () => {
   useEffect(() => {
     saveNames(rawNames);
   }, [rawNames]);
-
-  // SEO meta tags
-  useEffect(() => {
-    document.title = 'Random Name Picker for Teachers (Free Student Picker Tool)';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Free random name picker for teachers. Paste your class list and instantly pick a student at random. Perfect for classroom participation, presentations, and games.');
-    setMeta('keywords', 'random name picker, student name picker, classroom name picker, random student selector, teacher tools');
-    setMeta('og:title', 'Random Name Picker for Teachers (Free Student Picker Tool)', 'property');
-    setMeta('og:description', 'Free random name picker for teachers. Paste your class list and instantly pick a student at random.', 'property');
-    setMeta('og:type', 'website', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/random-name-picker', 'property');
-    setMeta('twitter:title', 'Random Name Picker for Teachers (Free Student Picker Tool)');
-    setMeta('twitter:description', 'Free random name picker for teachers. Paste your class list and instantly pick a student at random.');
-
-    // JSON-LD
-    const jsonLd = document.createElement('script');
-    jsonLd.type = 'application/ld+json';
-    jsonLd.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Is the name picker truly random?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. We use the Fisher-Yates shuffle algorithm, the gold standard for unbiased randomization.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I remove names after they are picked?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Absolutely. After a name is picked you can remove it from the pool so it won\'t be selected again.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Is student data stored anywhere?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. All data stays in your browser via localStorage. Nothing is sent to any server.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I use this for groups or games?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes! Use it for picking volunteers, assigning roles, classroom games, or any scenario where you need a random selection. For full group generation, try our Random Group Generator.',
-          },
-        },
-      ],
-    });
-    document.head.appendChild(jsonLd);
-    return () => {
-      document.head.removeChild(jsonLd);
-    };
-  }, []);
 
   const actualPickCount = Math.min(pickCount, pool.length);
 
@@ -240,6 +173,7 @@ const RandomNamePicker = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/random-name-picker" />
       <div className="fixed top-0 inset-x-0 z-50">
         <AppHeader />
       </div>
@@ -578,11 +512,6 @@ const RandomNamePicker = () => {
         </section>
       </main>
 
-      <footer className="border-t py-8">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} ClassroomBuilder. Built for students, by students.</p>
-        </div>
-      </footer>
     </div>
   );
 };

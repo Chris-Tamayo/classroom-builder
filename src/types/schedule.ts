@@ -77,3 +77,43 @@ export function hasConflict(a: ClassEntry, b: ClassEntry): boolean {
   const bEnd = timeToMinutes(b.endTime);
   return aStart < bEnd && bStart < aEnd;
 }
+
+export const DAY_INDEX: Record<Day, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+export const DAY_NAMES: Record<Day, string> = {
+  Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday',
+};
+
+/** Quick-pick day patterns in the class form. */
+export const DAY_PRESETS: { label: string; days: Day[] }[] = [
+  { label: 'M W F', days: ['Mon', 'Wed', 'Fri'] },
+  { label: 'T Th', days: ['Tue', 'Thu'] },
+  { label: 'Every weekday', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] },
+];
+
+export const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const COLOR_RE = /^\d{1,3} \d{1,3}% \d{1,3}%$/;
+
+export function isValidTime(t: unknown): t is string {
+  return typeof t === 'string' && TIME_RE.test(t);
+}
+
+/** Returns a human-readable problem with the entry, or null when it is valid. */
+export function validateEntry(e: Pick<ClassEntry, 'name' | 'days' | 'startTime' | 'endTime'>): string | null {
+  if (!e.name.trim()) return 'Give the class a name.';
+  if (e.days.length === 0) return 'Pick at least one day.';
+  if (!isValidTime(e.startTime) || !isValidTime(e.endTime)) return 'Enter valid start and end times.';
+  if (timeToMinutes(e.endTime) <= timeToMinutes(e.startTime)) return 'End time must be after the start time.';
+  return null;
+}
+
+/** Adds minutes to an HH:mm time, clamped to 23:59 so it never wraps past midnight. */
+export function addMinutesToTime(time: string, minutes: number): string {
+  const total = Math.min(23 * 60 + 59, Math.max(0, timeToMinutes(time) + minutes));
+  return minutesToTime(total);
+}
+
+export function newId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}

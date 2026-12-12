@@ -3,13 +3,13 @@ import { Button } from '@/components/ui/button';
 import { Calendar, Users, Dices, LayoutGrid, Download, Palette, Share2, Zap, Shield, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import AppHeader from '@/components/AppHeader';
-import { useEffect } from 'react';
+import { Seo } from '@/components/Seo';
 
 const tools = [
   {
     icon: Calendar,
     title: 'Schedule Builder',
-    desc: 'Create a color-coded weekly class schedule. Export as PNG, share via link — no sign-up needed.',
+    desc: 'Make a color-coded weekly class schedule, then add it to Google or Apple Calendar, print it, or save it as a phone wallpaper.',
     to: '/classroom-schedule-maker',
     cta: 'Build a Schedule',
   },
@@ -27,40 +27,27 @@ const tools = [
     to: '/random-name-picker',
     cta: 'Pick a Name',
   },
+  {
+    icon: LayoutGrid,
+    title: 'Seating Chart',
+    desc: 'Randomize a classroom seating chart, lock seats, and drag students around. Export as an image.',
+    to: '/seating-chart-generator',
+    cta: 'Make a Seating Chart',
+  },
 ];
 
 const features = [
   { icon: Zap, title: '100% Free', desc: 'Every tool is completely free — no hidden fees, no premium tier.' },
   { icon: Shield, title: 'Private & Local', desc: 'Your data stays in your browser. No accounts, no tracking, no cloud.' },
   { icon: Palette, title: 'Beautiful & Accessible', desc: 'Color-coded, high-contrast, keyboard-navigable tools built for everyone.' },
-  { icon: Download, title: 'Export Anywhere', desc: 'Download PNGs, PDFs, CSVs — take your work wherever you need it.' },
+  { icon: Download, title: 'Export Anywhere', desc: 'Calendar files, wallpapers, printable images and CSVs. Take your work wherever you need it.' },
   { icon: Share2, title: 'Instant Sharing', desc: 'Generate a link to share your work with classmates — no account required.' },
 ];
 
 const Index = () => {
-  useEffect(() => {
-    document.title = 'ClassroomBuilder — Free Tools for Students & Teachers';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Free classroom tools for students and teachers. Build color-coded schedules, generate random groups, and more — no sign-up required.');
-    setMeta('keywords', 'classroom tools, student tools, teacher tools, schedule maker, group generator, free education tools');
-    setMeta('og:title', 'ClassroomBuilder — Free Tools for Students & Teachers', 'property');
-    setMeta('og:description', 'Free classroom tools for students and teachers. Build schedules, generate groups, and more — no sign-up required.', 'property');
-    setMeta('og:type', 'website', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com', 'property');
-    setMeta('twitter:title', 'ClassroomBuilder — Free Tools for Students & Teachers');
-    setMeta('twitter:description', 'Free classroom tools for students and teachers. Build schedules, generate groups, and more — no sign-up required.');
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/" />
       <div className="fixed top-0 inset-x-0 z-50">
         <AppHeader />
       </div>
@@ -84,7 +71,7 @@ const Index = () => {
                 <span className="text-primary">beautifully simple.</span>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-                A growing set of free tools for students and teachers — from schedule builders to group generators. No accounts, no clutter, just what you need.
+                Free tools for students and teachers: a class schedule maker with calendar export, a random group generator, a name picker and a seating chart generator. No accounts, no clutter.
               </p>
             </motion.div>
           </div>
@@ -178,11 +165,6 @@ const Index = () => {
         </section>
       </main>
 
-      <footer className="border-t py-8">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} ClassroomBuilder. Built for students, by students.</p>
-        </div>
-      </footer>
     </div>
   );
 };
