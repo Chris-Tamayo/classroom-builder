@@ -15,7 +15,7 @@
 
 1. **Every page told Google it was a copy of the homepage.** `index.html` had a hard-coded `<link rel="canonical" href="https://www.classroombuilder.com">` that no page ever replaced. In the raw HTML, the tool pages and guides all canonicalized to `/`. This alone can hold pages at position 40+.
 2. **Every URL served the same HTML.** Title, description, Open Graph and JSON-LD were all the homepage's until JavaScript ran, and the body was an empty `<div id="root">`. Google renders JS eventually, but slowly and not always. Bing, social previews and AI crawlers mostly don't.
-3. **GitHub Pages 404 hack.** `public/404.html` turned deep links into a JS redirect. If the live site is served by GitHub Pages (the repo has a `CNAME` and a Pages workflow), every URL except `/` returned **HTTP 404**. Vercel config existed too, so please confirm which host is live.
+3. **Leftover hosting configs.** The site is served by Lovable, but the repo also has a GitHub Pages workflow, a `404.html` redirect hack and a `vercel.json`, none of which are in use. They're removed or replaced on this branch. Disable the GitHub Pages workflow too, so it stops deploying a second copy.
 4. **The canonical URL and the URL Google prefers were swapped.** Google shows `/blog/how-to-randomly-group-students` (594 impressions), but the app redirected it client-side to `/blog/randomly-group-students`, and the sitemap listed the other one. Now `/blog/how-to-randomly-group-students` is canonical, and the short URL 301-redirects to it.
 5. **The sitemap was wrong:** `robots.txt` pointed at non-www, and the sitemap listed a URL that redirected away.
 6. **Tool and guide links lived only inside a dropdown** (not in the DOM until clicked). A sitewide footer now links every tool and guide on every page.
@@ -48,8 +48,13 @@
 1. `npm install && npm run build && npm test`, then deploy. I could not run the full Vite build or the React type check in my environment, so do this before deploying.
 2. Check the live HTML: `curl -s https://www.classroombuilder.com/classroom-schedule-maker | grep -E "<title>|canonical"` should show the schedule maker's own title and canonical, not the homepage's.
 3. In Search Console: resubmit `sitemap.xml`, then use URL Inspection → Request indexing on the homepage, the schedule maker, the how-to guide, the group generator and the grouping guide.
-4. Pick one host and one lockfile. Delete either the GitHub Pages workflow or Vercel, and keep `package-lock.json` *or* the Bun lockfiles, not all three.
+4. Decide where to host (Lovable or Vercel; see the hosting section) and keep one lockfile: `package-lock.json` *or* the Bun lockfiles, not all three.
 5. Replace the OG image (currently a Lovable preview screenshot) with a 1200×630 image of the schedule maker.
+
+## Hosting: Lovable vs. moving
+
+- **On Lovable:** the canonical fix still works. `<Seo />` sets the correct canonical, title and schema in the browser, and Lovable serves rendered pages to verified search engines. Whether Lovable's publish runs `npm run build` (and therefore the static-page step) isn't documented. You don't need it there, but `vercel.json` and the 301 redirect won't apply. The short blog URL still redirects inside the app.
+- **On Vercel (recommended), via GitHub sync:** you keep editing in Lovable. Each change syncs to GitHub and Vercel deploys it. You get the static HTML per page, real 301s and 404s, and free hosting. Lovable's Publish button then only updates the `lovable.app` copy.
 
 ## Next 90 days (in order of impact)
 
