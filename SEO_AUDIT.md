@@ -43,6 +43,27 @@
 - Empty state with "Try an example". Weekly stats (class hours, earliest/latest, free days).
 - 34 unit tests in `src/lib/schedule.test.ts` covering calendar export (DST, line folding, escaping), the share codec (Unicode, legacy links, hostile input), overlap layout, plan migration and image geometry.
 
+**Group generator**
+- **Pair history fixed:** it used to record every click of Generate or Regenerate (including groupings you never used) and ignored drag-and-drop changes. Now it records only when you click **Use these groups**, and it saves your final arrangement. Existing history carries over.
+- **A real optimizer** instead of picking the best of 30 random shuffles. In tests, 24 students in pairs went 12 saved rounds with zero repeats, and it beat the old method head to head.
+- **Keep apart / keep together rules** (Classroomscreen has these; most free tools don't).
+- **Absent students:** tap to leave them out today without editing the list.
+- **Your class list and rules are saved** on your device.
+- **Present mode** for the projector, CSV export that handles names with commas, and duplicate names detected.
+- The FAQ and the no-repeat guide no longer describe behaviour the tool doesn't have.
+
+## Ranking-risk safeguards (checked before vs. after for every page)
+
+- **Web addresses:** all unchanged. The one retired URL redirects to the address Google already prefers.
+- **H1s and internal links:** every page's H1 is unchanged, and no internal link was removed.
+- **Titles:** changed only on the homepage and schedule maker. Every other page keeps its existing title.
+- **FAQs:** every original FAQ question is still on its page with its original wording.
+- **Restored content:** copy that matched your queries ("schedule builder", "schedule generator", "college schedule maker", use cases) is back on the schedule maker page.
+- **FAQ markup matches the page:** FAQ schema now matches the visible FAQ on every page. Two pages didn't before.
+- **Hosting fallbacks:** `public/_redirects` is restored, so Lovable/Netlify-style hosting keeps serving every page. The build writes an exact version once the static pages exist.
+- **noindex:** it's never in a static file. It's added at runtime only on real "not found" pages, so a host can't accidentally de-index the site.
+- **Share previews:** the homepage keeps its Open Graph tags even if the build step doesn't run.
+
 ## After you merge
 
 1. `npm install && npm run build && npm test`, then deploy. I could not run the full Vite build or the React type check in my environment, so do this before deploying.

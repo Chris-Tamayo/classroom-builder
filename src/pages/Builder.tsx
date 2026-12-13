@@ -62,7 +62,10 @@ const Builder = () => {
             <ul className="list-disc list-inside space-y-2">
               <li><strong>College students:</strong> plan course registration and compare backup schedules.</li>
               <li><strong>High school students:</strong> make a clean weekly timetable to keep on your phone.</li>
-              <li><strong>Teachers and tutors:</strong> map classes, office hours and meetings on one grid. Elementary teachers can use the <Link to="/blog/classroom-schedule-maker-elementary" className="text-primary hover:underline">elementary classroom schedule maker</Link>.</li>
+              <li><strong>Teachers and tutors:</strong> map classes, office hours and meetings on one grid to see your teaching load. Tutors and TAs can organize sessions across the week. Elementary teachers can use the <Link to="/blog/classroom-schedule-maker-elementary" className="text-primary hover:underline">elementary classroom schedule maker</Link>.</li>
+              <li><strong>Course registration planning:</strong> map out possible schedules before registration opens and compare them with friends or your advisor.</li>
+              <li><strong>Extracurricular planning:</strong> add clubs, sports, work shifts and study sessions alongside classes to see your full week.</li>
+              <li><strong>Parent communication:</strong> share an image or link so parents know when you're in class.</li>
             </ul>
           </div>
 
@@ -87,7 +90,7 @@ const Builder = () => {
               <li><strong>Works with your calendar:</strong> one file adds every class to Google Calendar or Apple Calendar as a repeating event.</li>
               <li><strong>Wallpaper and print:</strong> lock-screen, laptop and printable sizes.</li>
               <li><strong>Backup plans:</strong> compare up to six schedules before you register.</li>
-              <li><strong>Flexible:</strong> weekend classes, early mornings, evening classes and labs of any length.</li>
+              <li><strong>Flexible hours:</strong> the grid fits early mornings, evening classes, weekend classes and labs of any length.</li>
               <li><strong>Free and private:</strong> no sign-up, and your schedule is never uploaded.</li>
             </ul>
           </div>

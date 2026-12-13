@@ -132,12 +132,27 @@ for (const { from, to } of redirects) {
 // 3. 404 page: noindex, no canonical, React renders <NotFound /> for the unknown path
 {
   const block = [
-    '<title>Page not found | ClassroomBuilder</title>',
-    '<meta name="robots" content="noindex" />',
+    // No static noindex here on purpose: some hosts serve 404.html as the fallback for every URL, and a
+    // noindex in it would de-index the whole site. <NotFound /> adds noindex at runtime instead, only
+    // when the route really does not exist.
+    '<title>ClassroomBuilder</title>',
   ]
     .map((l) => '    ' + l)
     .join('\n');
   write('404.html', assemble(null, block, null));
+}
+
+// 3b. _redirects for hosts that read it (Netlify, Cloudflare Pages and similar). public/_redirects is a
+// plain "/* /index.html 200" SPA fallback, which is the safe default when this script does not run. Once
+// it has run, that rule would serve the homepage's HTML (and canonical) for every URL, so map each page
+// to its own file instead.
+{
+  const lines = [
+    ...redirects.map(({ from, to }) => `${from}  ${to}  301`),
+    ...routes.filter((r) => r.path !== '/').map((r) => `${r.path}  /${fileFor(r.path)}  200`),
+    '/*  /404.html  404',
+  ];
+  write('_redirects', lines.join('\n') + '\n');
 }
 
 // 4. sitemap.xml generated from the same route list, so it can never drift from the pages that exist
@@ -187,5 +202,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `postbuild-seo: wrote ${routes.length} pages, ${redirects.length} redirect stub(s), 404.html and sitemap.xml to ${path.relative(root, distDir) || '.'}`,
+  `postbuild-seo: wrote ${routes.length} pages, ${redirects.length} redirect stub(s), 404.html, _redirects and sitemap.xml to ${path.relative(root, distDir) || '.'}`,
 );

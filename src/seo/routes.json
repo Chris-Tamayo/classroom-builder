@@ -74,7 +74,7 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Is this class schedule maker free?",
+              "name": "Is this schedule maker free?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. It is completely free, with no sign-up and no limits on classes or plans."
@@ -130,10 +130,26 @@
             },
             {
               "@type": "Question",
-              "name": "Does it show schedule conflicts?",
+              "name": "Does it detect schedule conflicts?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. Overlapping classes are placed side by side with a red outline, and a banner names the classes that clash."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I print my schedule?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click \"Wallpaper / image\", then Print. You get a clean one-page landscape copy of your week. You can also download a high-resolution PNG to print or paste into a document."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I add weekend classes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Pick Saturday or Sunday when you add a class and the weekend columns appear automatically, or tick \"Weekends\" to show them anytime."
               }
             }
           ]
@@ -196,7 +212,7 @@
               "name": "How does pair avoidance work?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Each time you generate groups, the tool saves which students were paired together in your browser's local storage (up to the last 20 sessions). On subsequent generations, it runs multiple shuffle attempts and picks the arrangement with the fewest repeated pairs."
+                "text": "When you click \"Use these groups\", the tool saves which students worked together, in your browser, for up to your last 20 rounds. Next time it rearranges students to avoid those pairs, giving recent rounds the most weight, and tells you if any repeat was unavoidable. Drag-and-drop changes are included in what it saves. You can clear the history at any time."
               }
             },
             {
@@ -204,7 +220,23 @@
               "name": "Can I edit groups after generating?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! After generating, you can drag and drop any student between groups. This is useful for accommodating special needs, separating certain students, or balancing skill levels."
+                "text": "Yes. Drag and drop any student between groups to accommodate special needs or balance skill levels. For students who should never be together, add a \"keep apart\" rule so every future round respects it automatically."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I keep certain students apart?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Under \"Keep students apart or together\", pick two students and choose Keep apart or Together. Rules are saved on your device and applied every time you generate groups."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if some students are absent?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tap their names under \"Tap anyone who is absent today\". They are left out of today's groups without being removed from your saved class list."
               }
             },
             {
@@ -346,7 +378,7 @@
               "name": "Is this seating chart generator free?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, completely free. No sign-up, no ads, no limits."
+                "text": "Yes, completely free. No sign-up, no ads, no limits. Create as many seating charts as you need."
               }
             },
             {
@@ -354,7 +386,7 @@
               "name": "Can I drag students between seats?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! After generating, drag any student to swap seats. You can also lock specific students in place before randomizing."
+                "text": "Yes! After generating your chart, simply drag any student's name to another seat to swap them. This makes it easy to fine-tune your arrangement without starting over."
               }
             },
             {
@@ -362,7 +394,7 @@
               "name": "How do I export my seating chart?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Click the Export button to download a high-resolution PNG image, or use Copy to get a text version for pasting into documents."
+                "text": "Click the Export button in the header to download your chart as a high-resolution PNG image. You can also click Copy to get a text version for pasting into documents or emails."
               }
             },
             {
@@ -370,7 +402,7 @@
               "name": "What if I have more students than seats?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The tool will show a warning and assign as many students as possible. Increase your rows or columns to add more seats."
+                "text": "The tool will show a warning and assign as many students as possible to the available seats. Simply increase the number of rows or columns to add more seats."
               }
             },
             {
@@ -378,7 +410,15 @@
               "name": "Can I lock a student in a specific seat?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes — click the lock icon on any seat to keep that student in place when you hit Randomize."
+                "text": "Yes — click the lock icon on any seat to keep that student in place. When you hit Randomize Again, locked students stay put while everyone else gets shuffled."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my student data private?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Absolutely. All processing happens entirely in your browser. No data is sent to any server — your student names never leave your device."
               }
             }
           ]
@@ -547,50 +587,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the no-repeat pairs feature work?",
+              "name": "How does the no-repeat pairs feature actually work?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The tool stores a history of which students have been paired together in previous rounds. When generating new groups, it runs multiple shuffles and selects the arrangement with the fewest repeated pairs."
+                "text": "The tool stores a record of which students have been grouped together in previous rounds. When you generate new groups, it starts from several random shuffles and keeps swapping students between groups while that reduces the number of pairs that appeared in past rounds. It returns the arrangement with the lowest repeat score — giving you the freshest possible combinations."
               }
             },
             {
               "@type": "Question",
-              "name": "How many rounds of history does it track?",
+              "name": "How many rounds of history does it remember?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The tool tracks up to 20 rounds of pairing history in your browser's local storage. You can clear the history at any time."
+                "text": "Up to 20 rounds. History is stored in your browser's local storage, so it persists across sessions — even if you close the tab. You can clear it anytime with the Clear button next to the saved rounds count."
               }
             },
             {
               "@type": "Question",
-              "name": "Will students ever repeat pairs?",
+              "name": "Will students ever be paired with the same person twice?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "With small classes, the tool can avoid repeats for many rounds. With larger classes, repeats become mathematically unavoidable eventually, but the tool always minimizes them."
+                "text": "Eventually, yes — it's mathematically unavoidable. With a class of 20 split into pairs, there are 190 unique pairs. After 19 rounds, every possible pair has been used. The tool delays repeats as long as possible and always picks the least-repeated arrangement."
               }
             },
             {
               "@type": "Question",
-              "name": "Is the pair history saved between sessions?",
+              "name": "Does this work for groups larger than 2?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. History is saved in your browser's local storage, so it persists even after you close the tab. Clear it anytime with the Reset History button."
+                "text": "Yes. The tool tracks all internal pairs within each group, not just partner pairs. A group of 4 generates 6 internal pairs — all tracked for avoidance in future rounds. Larger groups actually create more fresh combinations per round."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I still drag students between groups after generating?",
+              "name": "What happens if a student is absent?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Absolutely. After generating, drag and drop any student to a different group. The tool records the final arrangement, not the initial shuffle."
+                "text": "Tap their name in the attendance list before generating. They're left out of today's groups (and today's pair history) without being removed from your saved class list."
               }
             },
             {
               "@type": "Question",
-              "name": "Does this work for pair work (groups of 2)?",
+              "name": "Is my student data private?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes — and pair work is where no-repeat tracking matters most. Set the group size to 2 and the tool will ensure different partners each round."
+                "text": "Completely. Everything runs in your browser. No data is sent to any server. Your student names and pair history never leave your device."
               }
             }
           ]
