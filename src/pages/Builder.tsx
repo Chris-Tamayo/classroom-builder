@@ -66,6 +66,32 @@ const Builder = () => {
             </ul>
           </div>
 
+          <div>
+            <h2 className="text-xl font-semibold text-foreground mb-3">A free schedule builder for school and college</h2>
+            <p className="mb-2">
+              This free schedule builder works as a class schedule maker, a school schedule builder and a college schedule maker in one. Create a class schedule online in a couple of minutes instead of drawing a timetable by hand or fighting a spreadsheet.
+            </p>
+            <p className="mb-2">
+              Many students use it as a course scheduler during registration: build Plan A with your first-choice sections, duplicate it, and swap in backups until every combination fits. Unlike a class schedule generator that picks sections for you, you stay in control of every class, and the conflict check tells you right away when two of them overlap.
+            </p>
+            <p>
+              Because it runs in your browser, this online class scheduler needs no account, works on phones and laptops, and keeps your schedule private on your device.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-semibold text-foreground mb-3">Why use ClassroomBuilder's class schedule maker?</h2>
+            <ul className="list-disc list-inside space-y-2">
+              <li><strong>Visual and color-coded:</strong> every class gets its own color, so your week is easy to scan.</li>
+              <li><strong>Conflict detection:</strong> overlapping classes show side by side with a red outline.</li>
+              <li><strong>Works with your calendar:</strong> one file adds every class to Google Calendar or Apple Calendar as a repeating event.</li>
+              <li><strong>Wallpaper and print:</strong> lock-screen, laptop and printable sizes.</li>
+              <li><strong>Backup plans:</strong> compare up to six schedules before you register.</li>
+              <li><strong>Flexible:</strong> weekend classes, early mornings, evening classes and labs of any length.</li>
+              <li><strong>Free and private:</strong> no sign-up, and your schedule is never uploaded.</li>
+            </ul>
+          </div>
+
           <RouteFaq path="/classroom-schedule-maker" />
 
           {/* Internal Links */}
