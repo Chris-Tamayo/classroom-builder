@@ -1,5 +1,11 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/blog/randomly-group-students",
+      "destination": "/blog/how-to-randomly-group-students",
+      "permanent": true
+    }
   ]
 }

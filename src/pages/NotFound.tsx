@@ -5,7 +5,24 @@ const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+    document.title = 'Page not found | ClassroomBuilder';
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+    // A missing page must not claim another page's canonical.
+    const canonical = document.head.querySelector('link[rel="canonical"]');
+    const previous = canonical?.getAttribute('href') ?? null;
+    canonical?.remove();
+    return () => {
+      robots.remove();
+      if (previous) {
+        const link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = previous;
+        document.head.appendChild(link);
+      }
+    };
   }, [location.pathname]);
 
   return (

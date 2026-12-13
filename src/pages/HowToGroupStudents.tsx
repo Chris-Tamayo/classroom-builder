@@ -1,49 +1,12 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
 import { Users, ArrowRight, Calendar } from 'lucide-react';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 
 const HowToGroupStudents = () => {
-  useEffect(() => {
-    document.title = 'How to Randomly Group Students in the Classroom | ClassroomBuilder';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Learn the best strategies for randomly grouping students in the classroom. Discover tips for fair teams, varied collaboration, and tools that make group work effortless.');
-    setMeta('keywords', 'how to group students, random grouping strategies, classroom group activities, student grouping tips, group work in the classroom');
-    setMeta('og:title', 'How to Randomly Group Students in the Classroom', 'property');
-    setMeta('og:description', 'A teacher\'s guide to random grouping strategies that keep collaboration fresh and fair.', 'property');
-    setMeta('og:type', 'article', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/blog/randomly-group-students', 'property');
-    setMeta('twitter:title', 'How to Randomly Group Students in the Classroom');
-    setMeta('twitter:description', 'A teacher\'s guide to random grouping strategies that keep collaboration fresh and fair.');
-
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "How to Randomly Group Students in the Classroom",
-      "author": { "@type": "Organization", "name": "ClassroomBuilder" },
-      "publisher": { "@type": "Organization", "name": "ClassroomBuilder" },
-      "datePublished": "2026-03-03",
-      "description": "A teacher's guide to random grouping strategies that keep collaboration fresh and fair."
-    });
-    document.head.appendChild(ld);
-    return () => {
-      document.head.removeChild(ld);
-      document.title = 'ClassroomBuilder — Free Tools for Students & Teachers';
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/blog/how-to-randomly-group-students" />
       <AppHeader />
 
       <main className="container mx-auto px-4 py-10 max-w-3xl">
@@ -193,11 +156,6 @@ const HowToGroupStudents = () => {
         </div>
       </main>
 
-      <footer className="border-t py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} ClassroomBuilder. Built for students, by students.</p>
-        </div>
-      </footer>
     </div>
   );
 };

@@ -1,0 +1,736 @@
+{
+  "site": "https://www.classroombuilder.com",
+  "siteName": "ClassroomBuilder",
+  "ogImage": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5e949ff-46fa-4f56-abc7-15e0feb937e3/id-preview-c6d07e1d--44d96ae3-75df-4d91-a2fb-8592d009cdc2.lovable.app-1771833593795.png",
+  "redirects": [
+    {
+      "from": "/blog/randomly-group-students",
+      "to": "/blog/how-to-randomly-group-students"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "label": "Home",
+      "type": "website",
+      "priority": 1,
+      "changefreq": "weekly",
+      "lastmod": "2026-12-12",
+      "title": "ClassroomBuilder: Free Class Schedule Maker & Teacher Tools",
+      "description": "Free tools for students and teachers: a class schedule maker with calendar export, random group generator, name picker and seating chart. No sign-up.",
+      "h1": "Free classroom tools for students and teachers",
+      "summary": "ClassroomBuilder is a set of free browser tools: a class schedule maker you can export to Google Calendar or Apple Calendar, a random group generator, a random name picker and a seating chart generator. No account, and your data stays in your browser.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "ClassroomBuilder",
+          "url": "https://www.classroombuilder.com/",
+          "description": "Free classroom tools for students and teachers."
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "ClassroomBuilder",
+          "url": "https://www.classroombuilder.com/"
+        }
+      ]
+    },
+    {
+      "path": "/classroom-schedule-maker",
+      "label": "Class Schedule Maker",
+      "type": "website",
+      "priority": 0.9,
+      "changefreq": "weekly",
+      "lastmod": "2026-12-12",
+      "title": "Free Class Schedule Maker: Build, Print & Add to Calendar",
+      "description": "Make a weekly class schedule online. Spot conflicts, then export to Google or Apple Calendar, print it, or save it as a phone wallpaper. Free, no sign-up.",
+      "h1": "Free Class Schedule Maker",
+      "summary": "Build a color-coded weekly class schedule in your browser. Add classes with days, times, rooms and instructors, catch overlaps, compare backup plans, then export to Google Calendar or Apple Calendar (.ics), print it, or save it as a phone or laptop wallpaper. Free, no account.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "ClassroomBuilder Class Schedule Maker",
+          "url": "https://www.classroombuilder.com/classroom-schedule-maker",
+          "description": "Free online class schedule maker with conflict detection, calendar export (.ics, Google Calendar), print and wallpaper export.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Any (web browser)",
+          "browserRequirements": "Requires a modern web browser",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder",
+            "url": "https://www.classroombuilder.com"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is this schedule maker free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It is completely free, with no sign-up and no limits on classes or plans."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I add my class schedule to Google Calendar?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click \"Add to calendar\", enter the first and last day of the term, and download the .ics file. In Google Calendar on a computer, open Settings, then Import & export, and import the file. Every class is added as a weekly repeating event with its room and a reminder. You can also add classes one at a time with the \"Add\" buttons, which open Google Calendar already filled in."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I add my schedule to Apple Calendar on my iPhone or Mac?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Download the calendar file. On an iPhone, open the file and tap Add All. On a Mac, double-click it and Calendar will import every class as a repeating event."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I make my class schedule my phone wallpaper?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click \"Wallpaper / image\" and choose \"Phone lock screen\". The image is sized for phones and leaves room at the top for the clock. On iPhone, save it to Photos and choose Use as Wallpaper; on Android, open it and choose Set as wallpaper. Laptop sizes are included too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I compare different schedule options?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Create up to six plans (Plan A, Plan B and so on), or duplicate a plan and change it, to compare class combinations before registration."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will my schedule be saved?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your plans are saved in your browser on this device and are never uploaded. To move a schedule to another device, use the Share link or add it to your calendar."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I share my schedule with someone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The Share link contains the whole schedule. When someone opens it, the schedule is added as a new plan on their device without replacing their own classes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it detect schedule conflicts?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Overlapping classes are placed side by side with a red outline, and a banner names the classes that clash."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I print my schedule?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click \"Wallpaper / image\", then Print. You get a clean one-page landscape copy of your week. You can also download a high-resolution PNG to print or paste into a document."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I add weekend classes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Pick Saturday or Sunday when you add a class and the weekend columns appear automatically, or tick \"Weekends\" to show them anytime."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/random-group-generator",
+      "label": "Random Group Generator",
+      "type": "website",
+      "priority": 0.9,
+      "changefreq": "weekly",
+      "title": "Random Group Generator for Teachers (Free Student Group Maker)",
+      "description": "Paste a class list and split it into random groups in one click. Avoids repeat pairs, drag-and-drop editing, CSV export. Free, no sign-up, nothing uploaded.",
+      "h1": "Random Group Generator for Teachers",
+      "summary": "Paste your class list, choose the number of groups or the group size, and get fair random groups instantly. Avoid repeat pairs, drag students between groups, and export to CSV. Free and private: names never leave your browser.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "ClassroomBuilder Random Group Generator",
+          "url": "https://www.classroombuilder.com/random-group-generator",
+          "description": "Free random group generator for teachers with repeat-pair avoidance and CSV export.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Any (web browser)",
+          "browserRequirements": "Requires a modern web browser",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder",
+            "url": "https://www.classroombuilder.com"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is this random group generator really free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, completely free with no hidden fees, no sign-up, and no ads. ClassroomBuilder is built for teachers who need fast, reliable tools without the hassle."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my student data safe?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Absolutely. All names are processed entirely in your browser using JavaScript. Nothing is sent to a server — your student data stays on your device and is never stored or shared."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does pair avoidance work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "When you click \"Use these groups\", the tool saves which students worked together, in your browser, for up to your last 20 rounds. Next time it rearranges students to avoid those pairs, giving recent rounds the most weight, and tells you if any repeat was unavoidable. Drag-and-drop changes are included in what it saves. You can clear the history at any time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I edit groups after generating?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Drag and drop any student between groups to accommodate special needs or balance skill levels. For students who should never be together, add a \"keep apart\" rule so every future round respects it automatically."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I keep certain students apart?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Under \"Keep students apart or together\", pick two students and choose Keep apart or Together. Rules are saved on your device and applied every time you generate groups."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if some students are absent?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tap their names under \"Tap anyone who is absent today\". They are left out of today's groups without being removed from your saved class list."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many students can I add?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There is no hard limit. The tool works well with typical class sizes (10–40 students) and can handle much larger lists. Performance remains fast since everything runs locally."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use this for teams, not just classrooms?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Of course! While designed for teachers, this random group generator works great for team-building events, workshop breakout groups, sports teams, or any situation where you need to split people into random groups."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What's the difference between 'Number of groups' and 'People per group'?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "'Number of groups' lets you set exactly how many groups you want. 'People per group' lets you set the minimum group size, and the tool calculates how many groups that creates."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/random-name-picker",
+      "label": "Random Name Picker",
+      "type": "website",
+      "priority": 0.8,
+      "changefreq": "weekly",
+      "title": "Random Name Picker for Teachers (Free Student Picker Tool)",
+      "description": "Paste your class list and pick a student at random with a spin animation. Remove names after they are picked. Free, no sign-up, runs in your browser.",
+      "h1": "Random Name Picker for Teachers",
+      "summary": "Paste your class list and pick one or more students at random. Remove names once they are picked so nobody is chosen twice. Free, and your list stays in your browser.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "ClassroomBuilder Random Name Picker",
+          "url": "https://www.classroombuilder.com/random-name-picker",
+          "description": "Free random name picker for teachers.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Any (web browser)",
+          "browserRequirements": "Requires a modern web browser",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder",
+            "url": "https://www.classroombuilder.com"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is the name picker truly random?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We use the Fisher-Yates shuffle algorithm, the gold standard for unbiased randomization."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I remove names after they are picked?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Absolutely. After a name is picked you can remove it from the pool so it won't be selected again."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is student data stored anywhere?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All data stays in your browser via localStorage. Nothing is sent to any server."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use this for groups or games?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! Use it for picking volunteers, assigning roles, classroom games, or any scenario where you need a random selection. For full group generation, try our Random Group Generator."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/seating-chart-generator",
+      "label": "Seating Chart Generator",
+      "type": "website",
+      "priority": 0.8,
+      "changefreq": "weekly",
+      "title": "Free Seating Chart Generator (Classroom Layout Tool)",
+      "description": "Create a classroom seating chart in seconds. Randomize, lock seats, drag and drop students, and export as an image. Free, no login required.",
+      "h1": "Free Seating Chart Generator for Teachers",
+      "summary": "Set your rows and columns, add student names, and randomize a classroom seating chart. Lock seats, swap students by dragging, and export a PNG. Free, no account.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "ClassroomBuilder Seating Chart Generator",
+          "url": "https://www.classroombuilder.com/seating-chart-generator",
+          "description": "Free classroom seating chart generator with locked seats and PNG export.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Any (web browser)",
+          "browserRequirements": "Requires a modern web browser",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder",
+            "url": "https://www.classroombuilder.com"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is this seating chart generator free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, completely free. No sign-up, no ads, no limits. Create as many seating charts as you need."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I drag students between seats?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! After generating your chart, simply drag any student's name to another seat to swap them. This makes it easy to fine-tune your arrangement without starting over."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I export my seating chart?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click the Export button in the header to download your chart as a high-resolution PNG image. You can also click Copy to get a text version for pasting into documents or emails."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if I have more students than seats?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The tool will show a warning and assign as many students as possible to the available seats. Simply increase the number of rows or columns to add more seats."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I lock a student in a specific seat?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — click the lock icon on any seat to keep that student in place. When you hit Randomize Again, locked students stay put while everyone else gets shuffled."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my student data private?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Absolutely. All processing happens entirely in your browser. No data is sent to any server — your student names never leave your device."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/blog/how-to-make-a-class-schedule",
+      "label": "How to Make a Class Schedule",
+      "type": "article",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "lastmod": "2026-12-12",
+      "title": "How to Make a Class Schedule (Step-by-Step Guide)",
+      "description": "Learn how to make a class schedule in 5 steps: list classes, map your week, fix conflicts, add study time, and export. Includes a free online maker.",
+      "h1": "How to Make a Class Schedule (Step-by-Step Guide)",
+      "summary": "A step-by-step guide to building a weekly class schedule: list every class, map them on a weekly grid, check for conflicts, add study blocks and breaks, then export or share it. Includes a free online class schedule maker.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "How to Make a Class Schedule (Step-by-Step Guide)",
+          "author": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder",
+            "url": "https://www.classroombuilder.com"
+          },
+          "datePublished": "2026-03-13",
+          "description": "A step-by-step guide to creating the perfect class schedule for college students and teachers.",
+          "dateModified": "2026-12-12",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.classroombuilder.com/blog/how-to-make-a-class-schedule"
+          },
+          "image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5e949ff-46fa-4f56-abc7-15e0feb937e3/id-preview-c6d07e1d--44d96ae3-75df-4d91-a2fb-8592d009cdc2.lovable.app-1771833593795.png"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I organize my class schedule?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Start by listing all your classes with their times, days, and locations. Then map them onto a weekly grid to visualize your week. Look for conflicts and add study blocks in the gaps. Use an online schedule maker to speed up the process."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the best schedule for college students?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The best college schedule balances classes, study time, and breaks. Avoid back-to-back classes when possible, schedule study blocks after difficult classes, and keep at least one free day for catching up or rest."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many classes should I take per semester?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most full-time college students take 4–6 classes per semester (12–18 credit hours). The right number depends on your major requirements, work schedule, and personal commitments. Start with fewer classes your first semester to adjust."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is a weekly class schedule?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A weekly class schedule is a visual timetable that shows all your classes mapped across Monday through Friday (or including weekends). It typically displays time blocks for each class, making it easy to see your commitments at a glance."
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.classroombuilder.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "How to Make a Class Schedule",
+              "item": "https://www.classroombuilder.com/blog/how-to-make-a-class-schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/blog/how-to-randomly-group-students",
+      "label": "How to Randomly Group Students",
+      "type": "article",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "title": "How to Randomly Group Students in the Classroom",
+      "description": "Practical strategies for randomly grouping students so teams stay fair and fresh, plus a free tool that does the shuffling for you.",
+      "h1": "How to Randomly Group Students in the Classroom",
+      "summary": "A teacher's guide to random grouping strategies that keep collaboration fresh and fair, with a free random group generator to do the shuffling for you.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "How to Randomly Group Students in the Classroom",
+          "author": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ClassroomBuilder",
+            "url": "https://www.classroombuilder.com"
+          },
+          "datePublished": "2026-03-03",
+          "description": "A teacher's guide to random grouping strategies that keep collaboration fresh and fair.",
+          "dateModified": "2026-03-03",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.classroombuilder.com/blog/how-to-randomly-group-students"
+          },
+          "image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5e949ff-46fa-4f56-abc7-15e0feb937e3/id-preview-c6d07e1d--44d96ae3-75df-4d91-a2fb-8592d009cdc2.lovable.app-1771833593795.png"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.classroombuilder.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "How to Randomly Group Students",
+              "item": "https://www.classroombuilder.com/blog/how-to-randomly-group-students"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/blog/random-group-generator-no-repeat",
+      "label": "Group Generator with No Repeat Pairs",
+      "type": "article",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "title": "Random Group Generator with No Repeat Pairs (Free Tool)",
+      "description": "Stop pairing the same students together. This free random group generator remembers past pairings and avoids repeats round after round.",
+      "h1": "Random Group Generator with No Repeat Pairs",
+      "summary": "Generate random student groups that avoid repeat pairs. The tool remembers who has worked together and picks the arrangement with the fewest repeats, round after round.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the no-repeat pairs feature actually work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The tool stores a record of which students have been grouped together in previous rounds. When you generate new groups, it starts from several random shuffles and keeps swapping students between groups while that reduces the number of pairs that appeared in past rounds. It returns the arrangement with the lowest repeat score — giving you the freshest possible combinations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many rounds of history does it remember?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Up to 20 rounds. History is stored in your browser's local storage, so it persists across sessions — even if you close the tab. You can clear it anytime with the Clear button next to the saved rounds count."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will students ever be paired with the same person twice?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Eventually, yes — it's mathematically unavoidable. With a class of 20 split into pairs, there are 190 unique pairs. After 19 rounds, every possible pair has been used. The tool delays repeats as long as possible and always picks the least-repeated arrangement."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this work for groups larger than 2?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The tool tracks all internal pairs within each group, not just partner pairs. A group of 4 generates 6 internal pairs — all tracked for avoidance in future rounds. Larger groups actually create more fresh combinations per round."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if a student is absent?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tap their name in the attendance list before generating. They're left out of today's groups (and today's pair history) without being removed from your saved class list."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my student data private?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Completely. Everything runs in your browser. No data is sent to any server. Your student names and pair history never leave your device."
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.classroombuilder.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Random Group Generator with No Repeat Pairs",
+              "item": "https://www.classroombuilder.com/blog/random-group-generator-no-repeat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/blog/classroom-schedule-maker-elementary",
+      "label": "Elementary Schedule Maker",
+      "type": "article",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "title": "Classroom Schedule Maker for Elementary Teachers (Free Tool)",
+      "description": "Create a daily classroom schedule in minutes. Free elementary schedule maker with printable layouts, easy editing, and no login.",
+      "h1": "Classroom Schedule Maker for Elementary Teachers",
+      "summary": "Build a daily elementary classroom schedule, print it as a poster, and share it with a sub or co-teacher. Free, with no login.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I print my classroom schedule?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Export your schedule as a high-resolution PNG to print as a poster, glue into a planner, or display on your classroom screen."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I edit my schedule later?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click any class block to edit the time, subject, room, or color. You can also click empty grid slots to add a new block instantly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this work for different grade levels?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is optimized for elementary classrooms (K–5) but works for any grade — middle school, high school, homeschool, or specials teachers who rotate rooms."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this tool really free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — completely free. No login, no email, no payment, no watermark on exports."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I share my schedule with a sub or co-teacher?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Use the Share button to copy a link that loads your exact schedule on any device — perfect for sub plans."
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.classroombuilder.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Classroom Schedule Maker for Elementary Teachers",
+              "item": "https://www.classroombuilder.com/blog/classroom-schedule-maker-elementary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,53 +1,13 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
 import { Users, ArrowRight, Calendar, Shuffle, LayoutGrid } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 
 const NoRepeatGroupGenerator = () => {
-  useEffect(() => {
-    document.title = 'Random Group Generator with No Repeat Pairs (Free Tool) | ClassroomBuilder';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Generate random student groups with no repeat pairs. Free tool that tracks pairing history so the same two students never end up together twice. Built for teachers.');
-    setMeta('keywords', 'random group generator no repeat, no repeat pairs group maker, avoid repeat pairs student groups, unique grouping tool for teachers');
-    setMeta('og:title', 'Random Group Generator with No Repeat Pairs — ClassroomBuilder', 'property');
-    setMeta('og:description', 'Stop pairing the same students together. Generate truly varied groups with automatic pair-avoidance tracking.', 'property');
-    setMeta('og:type', 'article', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/blog/random-group-generator-no-repeat', 'property');
-    setMeta('twitter:title', 'Random Group Generator with No Repeat Pairs — ClassroomBuilder');
-    setMeta('twitter:description', 'Stop pairing the same students together. Generate truly varied groups with automatic pair-avoidance tracking.');
-
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "How does the no-repeat pairs feature work?", "acceptedAnswer": { "@type": "Answer", "text": "The tool stores a history of which students have been paired together in previous rounds. When generating new groups, it runs multiple shuffles and selects the arrangement with the fewest repeated pairs." } },
-        { "@type": "Question", "name": "How many rounds of history does it track?", "acceptedAnswer": { "@type": "Answer", "text": "The tool tracks up to 20 rounds of pairing history in your browser's local storage. You can clear the history at any time." } },
-        { "@type": "Question", "name": "Will students ever repeat pairs?", "acceptedAnswer": { "@type": "Answer", "text": "With small classes, the tool can avoid repeats for many rounds. With larger classes, repeats become mathematically unavoidable eventually, but the tool always minimizes them." } },
-        { "@type": "Question", "name": "Is the pair history saved between sessions?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. History is saved in your browser's local storage, so it persists even after you close the tab. Clear it anytime with the Reset History button." } },
-        { "@type": "Question", "name": "Can I still drag students between groups after generating?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. After generating, drag and drop any student to a different group. The tool records the final arrangement, not the initial shuffle." } },
-        { "@type": "Question", "name": "Does this work for pair work (groups of 2)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — and pair work is where no-repeat tracking matters most. Set the group size to 2 and the tool will ensure different partners each round." } }
-      ]
-    });
-    document.head.appendChild(ld);
-    return () => {
-      document.head.removeChild(ld);
-      document.title = 'ClassroomBuilder — Free Tools for Students & Teachers';
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/blog/random-group-generator-no-repeat" />
       <AppHeader />
 
       <main className="container mx-auto px-4 py-10 max-w-3xl">
@@ -119,7 +79,7 @@ const NoRepeatGroupGenerator = () => {
             <div className="space-y-3">
               <h3 className="text-lg font-semibold text-foreground">4. Allow Post-Shuffle Adjustments</h3>
               <p>
-                No algorithm can account for everything. Maybe two students had a conflict yesterday, or a new student joined. The best workflow: generate with pair avoidance, then <strong>drag and drop</strong> to make one or two targeted swaps. The tool records your final arrangement, not the initial shuffle.
+                No algorithm can account for everything. Maybe two students had a conflict yesterday, or a new student joined. The best workflow: generate with pair avoidance, add <strong>keep apart</strong> rules for students who shouldn't work together, <strong>drag and drop</strong> to make one or two targeted swaps, then click <strong>Use these groups</strong>. The tool records your final arrangement, not the initial shuffle.
               </p>
             </div>
           </section>
@@ -151,15 +111,15 @@ const NoRepeatGroupGenerator = () => {
               ClassroomBuilder's <Link to="/random-group-generator" className="text-primary underline underline-offset-2 hover:text-primary/80">free random group generator</Link> has pair-avoidance built in. Here's how it works:
             </p>
             <ol className="list-decimal list-inside space-y-2 pl-2">
-              <li><strong>Paste your class list</strong> — one student name per line. Remove any absent students for that day.</li>
+              <li><strong>Paste your class list</strong> — one student name per line. It's saved on your device, and you can tap anyone who is absent to leave them out for the day.</li>
               <li><strong>Set your group size</strong> — choose a fixed number of groups, or set a minimum students-per-group and let the tool calculate.</li>
-              <li><strong>Enable "Avoid Previous Pairs"</strong> — the tool checks this by default. It runs 30 randomization attempts behind the scenes and picks the arrangement with the fewest historical repeats.</li>
+              <li><strong>Add rules if you need them</strong> — keep specific students apart (or together). Pair avoidance is always on: the tool rearranges students to get the fewest historical repeats.</li>
               <li><strong>Generate</strong> — groups appear instantly. Each group is displayed as a card you can drag students between.</li>
-              <li><strong>Fine-tune if needed</strong> — drag and drop to swap students between groups. The tool records your final arrangement.</li>
-              <li><strong>Export</strong> — copy to clipboard or download as CSV. Project on screen, paste into Google Docs, or print.</li>
+              <li><strong>Fine-tune, then save the round</strong> — drag and drop to swap students, then click <strong>Use these groups</strong>. The tool records your final arrangement.</li>
+              <li><strong>Share</strong> — show the groups full screen with <strong>Present</strong>, copy to clipboard, or download as CSV.</li>
             </ol>
             <p>
-              Pair history is saved in your browser's local storage — up to 20 rounds. Hit <strong>Clear History</strong> at the start of a new semester to reset.
+              Pair history is saved in your browser's local storage — up to 20 rounds. Click <strong>Clear</strong> next to the saved rounds at the start of a new semester to reset.
             </p>
           </section>
 
@@ -202,13 +162,13 @@ const NoRepeatGroupGenerator = () => {
               <AccordionItem value="faq-1">
                 <AccordionTrigger className="text-foreground text-left">How does the no-repeat pairs feature actually work?</AccordionTrigger>
                 <AccordionContent>
-                  The tool stores a record of which students have been grouped together in previous rounds. When you generate new groups, it runs 30 different random shuffles behind the scenes and scores each one based on how many pairs appeared in past rounds. It picks the arrangement with the <strong>lowest repeat score</strong> — giving you the freshest possible combinations.
+                  The tool stores a record of which students have been grouped together in previous rounds. When you generate new groups, it starts from several random shuffles and keeps swapping students between groups while that reduces the number of pairs that appeared in past rounds. It returns the arrangement with the <strong>lowest repeat score</strong> — giving you the freshest possible combinations.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="faq-2">
                 <AccordionTrigger className="text-foreground text-left">How many rounds of history does it remember?</AccordionTrigger>
                 <AccordionContent>
-                  Up to 20 rounds. History is stored in your browser's local storage, so it persists across sessions — even if you close the tab. You can clear it anytime with the <strong>Clear History</strong> button.
+                  Up to 20 rounds. History is stored in your browser's local storage, so it persists across sessions — even if you close the tab. You can clear it anytime with the <strong>Clear</strong> button next to the saved rounds count.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="faq-3">
@@ -226,7 +186,7 @@ const NoRepeatGroupGenerator = () => {
               <AccordionItem value="faq-5">
                 <AccordionTrigger className="text-foreground text-left">What happens if a student is absent?</AccordionTrigger>
                 <AccordionContent>
-                  Remove absent students from your name list before generating. This prevents phantom pairs from entering the history. The tool works with whatever names you provide — no fixed roster required.
+                  Tap their name in the attendance list before generating. They're left out of today's groups (and today's pair history) without being removed from your saved class list.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="faq-6" className="border-none">
@@ -289,11 +249,6 @@ const NoRepeatGroupGenerator = () => {
         </div>
       </main>
 
-      <footer className="border-t py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} ClassroomBuilder. Built for students, by students.</p>
-        </div>
-      </footer>
     </div>
   );
 };

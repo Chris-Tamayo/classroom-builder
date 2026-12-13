@@ -1,67 +1,14 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
 import { Calendar, ArrowRight, Users, Dices } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AppHeader from '@/components/AppHeader';
+import { Seo } from '@/components/Seo';
 
 const HowToMakeClassSchedule = () => {
-  useEffect(() => {
-    document.title = 'How to Make a Class Schedule (Step-by-Step Guide) | ClassroomBuilder';
-    const setMeta = (name: string, content: string, attr = 'name') => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('description', 'Learn how to make a class schedule step-by-step. Plan your weekly timetable, avoid conflicts, and use a free online schedule maker to visualize your semester.');
-    setMeta('keywords', 'how to make a class schedule, class schedule, weekly schedule, schedule maker, college schedule, student schedule, schedule builder, schedule creator');
-    setMeta('og:title', 'How to Make a Class Schedule (Step-by-Step Guide)', 'property');
-    setMeta('og:description', 'A step-by-step guide to creating the perfect class schedule for college students and teachers.', 'property');
-    setMeta('og:type', 'article', 'property');
-    setMeta('og:url', 'https://www.classroombuilder.com/blog/how-to-make-a-class-schedule', 'property');
-    setMeta('twitter:title', 'How to Make a Class Schedule (Step-by-Step Guide)');
-    setMeta('twitter:description', 'A step-by-step guide to creating the perfect class schedule for college students and teachers.');
-
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "How to Make a Class Schedule (Step-by-Step Guide)",
-      "author": { "@type": "Organization", "name": "ClassroomBuilder" },
-      "publisher": { "@type": "Organization", "name": "ClassroomBuilder" },
-      "datePublished": "2026-03-13",
-      "description": "A step-by-step guide to creating the perfect class schedule for college students and teachers."
-    });
-    document.head.appendChild(ld);
-
-    const faqLd = document.createElement('script');
-    faqLd.type = 'application/ld+json';
-    faqLd.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "How do I organize my class schedule?", "acceptedAnswer": { "@type": "Answer", "text": "Start by listing all your classes with their times, days, and locations. Then map them onto a weekly grid to visualize your week. Look for conflicts and add study blocks in the gaps. Use an online schedule maker to speed up the process." } },
-        { "@type": "Question", "name": "What is the best schedule for college students?", "acceptedAnswer": { "@type": "Answer", "text": "The best college schedule balances classes, study time, and breaks. Avoid back-to-back classes when possible, schedule study blocks after difficult classes, and keep at least one free day for catching up or rest." } },
-        { "@type": "Question", "name": "How many classes should I take per semester?", "acceptedAnswer": { "@type": "Answer", "text": "Most full-time college students take 4–6 classes per semester (12–18 credit hours). The right number depends on your major requirements, work schedule, and personal commitments. Start with fewer classes your first semester to adjust." } },
-        { "@type": "Question", "name": "What is a weekly class schedule?", "acceptedAnswer": { "@type": "Answer", "text": "A weekly class schedule is a visual timetable that shows all your classes mapped across Monday through Friday (or including weekends). It typically displays time blocks for each class, making it easy to see your commitments at a glance." } }
-      ]
-    });
-    document.head.appendChild(faqLd);
-
-    return () => {
-      document.head.removeChild(ld);
-      document.head.removeChild(faqLd);
-      document.title = 'ClassroomBuilder — Free Tools for Students & Teachers';
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Seo path="/blog/how-to-make-a-class-schedule" />
       <AppHeader />
 
       <main className="container mx-auto px-4 py-10 max-w-3xl">
@@ -131,7 +78,7 @@ const HowToMakeClassSchedule = () => {
           <div className="rounded-lg border border-primary/20 bg-primary/5 p-5 my-6">
             <p className="text-foreground font-medium mb-2">✨ Skip the manual work</p>
             <p className="text-muted-foreground text-sm mb-3">
-              Our free schedule maker lets you add classes, set times, pick colors, and see your entire week on a clean visual grid — no drawing required.
+              Our free class schedule maker lets you add classes, pick colors, and see your entire week on a clean grid. Then add it to Google or Apple Calendar with one file.
             </p>
             <Link to="/classroom-schedule-maker">
               <Button className="rounded-full">
@@ -172,16 +119,16 @@ const HowToMakeClassSchedule = () => {
             Once your schedule is complete, you'll want to keep it accessible. Here are the best ways to save and share your class schedule:
           </p>
           <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
-            <li><strong className="text-foreground">Print it:</strong> Export your schedule as a PNG image and print it to hang on your wall or keep in your binder. A printed schedule is always accessible, even when your phone is off.</li>
-            <li><strong className="text-foreground">Share with friends:</strong> Generate a shareable link so classmates can see your schedule and coordinate study sessions or group projects.</li>
-            <li><strong className="text-foreground">Send to advisors:</strong> Academic advisors often ask to see your schedule during advising meetings. Having a clean, color-coded image makes those conversations smoother.</li>
-            <li><strong className="text-foreground">Keep it on your phone:</strong> Save the PNG to your camera roll so you always have your schedule one tap away.</li>
+            <li><strong className="text-foreground">Add it to your calendar:</strong> Export your classes as a calendar file (.ics) and import it into Google Calendar, Apple Calendar or Outlook. Each class becomes a weekly repeating event with the room and a reminder, so your phone tells you where to be.</li>
+            <li><strong className="text-foreground">Make it your wallpaper:</strong> Save a lock-screen sized image of your week so your schedule is one glance away, even without signal on the first day of classes.</li>
+            <li><strong className="text-foreground">Print it:</strong> Print a one-page copy for your wall, binder or fridge.</li>
+            <li><strong className="text-foreground">Share it:</strong> Send a link to classmates, parents or your academic advisor. They can open your exact schedule without an account.</li>
           </ul>
 
           {/* Section 7 */}
           <h2 className="text-2xl font-semibold mt-10 mb-4">Use an Online Class Schedule Maker</h2>
           <p className="text-muted-foreground leading-relaxed mb-3">
-            Instead of drawing your schedule manually or wrestling with a spreadsheet, you can use an online class schedule maker to instantly generate a visual weekly schedule. Tools like ClassroomBuilder let you add classes, detect conflicts, and export a color-coded schedule in seconds.
+            Instead of drawing your schedule manually or wrestling with a spreadsheet, you can use an online class schedule maker to instantly generate a visual weekly schedule. Tools like ClassroomBuilder let you add classes, detect conflicts, compare backup plans, and send the result to your calendar or lock screen in a couple of minutes.
           </p>
           <p className="text-muted-foreground leading-relaxed mb-4">
             The best part? It's completely free, requires no account, and runs entirely in your browser — your class data is never uploaded to any server.

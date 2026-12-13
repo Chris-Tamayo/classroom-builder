@@ -1,0 +1,23 @@
+name: Build and test
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, gh-pages]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Type check
+        run: npx tsc -p tsconfig.app.json --noEmit
+      - name: Build (includes the SEO page generation and checks)
+        run: npm run build
+      - run: npm test
+      - name: Show generated pages
+        run: ls -R dist | head -40 && head -20 dist/classroom-schedule-maker.html
