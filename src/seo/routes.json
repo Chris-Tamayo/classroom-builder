@@ -32,7 +32,8 @@
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "ClassroomBuilder",
-          "url": "https://www.classroombuilder.com/"
+          "url": "https://www.classroombuilder.com/",
+          "logo": "https://www.classroombuilder.com/favicon.png"
         }
       ]
     },
