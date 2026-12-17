@@ -15,9 +15,35 @@ jobs:
           node-version: 22
       - run: npm install
       - name: Type check
-        run: npx tsc -p tsconfig.app.json --noEmit
-      - name: Build (includes the SEO page generation and checks)
-        run: npm run build
-      - run: npm test
-      - name: Show generated pages
-        run: ls -R dist | head -40 && head -20 dist/classroom-schedule-maker.html
+        run: |
+          set -o pipefail
+          npx tsc -p tsconfig.app.json --noEmit 2>&1 | tee typecheck.log
+      - name: Build (includes full-page rendering and SEO checks)
+        env:
+          # In CI every page must render with its full text; on Lovable a failure only falls back.
+          SEO_REQUIRE_FULL_HTML: "1"
+        run: |
+          set -o pipefail
+          npx vite build --ssr src/entry-server.tsx --outDir dist-ssr --emptyOutDir 2>&1 | tee ssr.log
+          npm run build 2>&1 | tee build.log
+      - name: Test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test.log
+      - name: Check crawlers get full page text
+        run: |
+          for f in dist/classroom-schedule-maker.html dist/blog/how-to-make-a-class-schedule.html dist/random-group-generator.html; do
+            words=$(sed 's/<[^>]*>/ /g' "$f" | wc -w)
+            echo "$f: $words words"
+            grep -q '<!--ssr-->' "$f" || { echo "::error::$f has no full page text"; exit 1; }
+          done
+          grep -q 'What Is a Class Schedule' dist/blog/how-to-make-a-class-schedule.html
+          grep -q 'Frequently' dist/classroom-schedule-maker.html
+      - name: Report errors
+        if: failure()
+        run: |
+          for f in typecheck.log ssr.log build.log test.log; do
+            [ -s "$f" ] || continue
+            msg=$(grep -iE "error|fail|cannot|not defined|unexpected" "$f" | head -25 | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            [ -n "$msg" ] && echo "::error title=$f::$msg"
+          done

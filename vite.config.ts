@@ -20,6 +20,11 @@ export default defineConfig(({ mode }) => ({
     },
     dedupe: ["react", "react-dom"],
   },
+  // Build-time page rendering (npm run build): bundle dependencies into the server build so Node does
+  // not have to load browser packages on its own.
+  ssr: {
+    noExternal: true,
+  },
   optimizeDeps: {
     include: ["@tanstack/react-query", "react", "react-dom"],
   },

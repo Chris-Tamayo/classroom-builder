@@ -21,7 +21,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -43,6 +43,36 @@ if (!fs.existsSync(templatePath)) {
   process.exit(1);
 }
 const template = fs.readFileSync(templatePath, 'utf8');
+
+// Full-page renderer from `vite build --ssr src/entry-server.tsx --outDir dist-ssr` (see package.json).
+// When present, each page's real content goes into #root, so crawlers that do not run JavaScript
+// (ChatGPT, Perplexity) read the whole page. If it is missing or a page fails to render, that page
+// keeps the short summary fallback, so a rendering problem can never break the build or the site.
+const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
+let renderPage = null;
+if (fs.existsSync(ssrEntry)) {
+  try {
+    ({ render: renderPage } = await import(pathToFileURL(ssrEntry).href));
+  } catch (err) {
+    console.warn(`postbuild-seo: could not load ${path.relative(root, ssrEntry)}: ${err?.message ?? err}`);
+  }
+}
+const rendered = new Set();
+const fullHtmlFor = (route) => {
+  if (!renderPage) return null;
+  try {
+    const html = renderPage(route.path);
+    if (typeof html !== 'string' || !/<h1[ >]/.test(html)) {
+      console.warn(`postbuild-seo: ${route.path} rendered without an <h1>; using the summary fallback`);
+      return null;
+    }
+    rendered.add(route.path);
+    return `<!--ssr-->${html}<!--/ssr-->`;
+  } catch (err) {
+    console.warn(`postbuild-seo: ${route.path} failed to render (${err?.message ?? err}); using the summary fallback`);
+    return null;
+  }
+};
 if (/<div id="root">\s*<main data-seo-fallback>/.test(template)) {
   console.log('postbuild-seo: dist/index.html was already processed; regenerating from it.');
 }
@@ -59,7 +89,8 @@ const stripManagedHead = (html) => {
     .replace(line('<script\\s+type="application\\/ld\\+json"[\\s\\S]*?<\\/script>'), '')
     .replace(line('<style>\\[data-seo-fallback\\][\\s\\S]*?<\\/style>'), '')
     // Drop fallback content from a previous run so #root is empty again.
-    .replace(/<div id="root">\s*<main data-seo-fallback>[\s\S]*?<\/main>\s*<\/div>/i, '<div id="root"></div>');
+    .replace(/<div id="root">\s*<main data-seo-fallback>[\s\S]*?<\/main>\s*<\/div>/i, '<div id="root"></div>')
+    .replace(/<div id="root"><!--ssr-->[\s\S]*?<!--\/ssr--><\/div>/i, '<div id="root"></div>');
 };
 
 const FALLBACK_STYLE =
@@ -114,7 +145,7 @@ const write = (rel, content) => {
 
 // 1. One HTML file per route
 for (const route of routes) {
-  write(fileFor(route.path), assemble(route, headBlock(route), fallbackFor(route)));
+  write(fileFor(route.path), assemble(route, headBlock(route), fullHtmlFor(route) ?? fallbackFor(route)));
 }
 
 // 2. Redirect stubs for retired URLs (meta refresh + canonical; also add real 301s in vercel.json)
@@ -197,10 +228,16 @@ for (const { from, to } of redirects) {
   if (!routes.some((r) => r.path === to)) problems.push(`redirect ${from} -> ${to}: target is not a route`);
 }
 
+if (process.env.SEO_REQUIRE_FULL_HTML === '1') {
+  const missing = routes.filter((r) => !rendered.has(r.path)).map((r) => r.path);
+  if (!renderPage) problems.push(`full-page renderer not found at ${path.relative(root, ssrEntry)}`);
+  else if (missing.length) problems.push(`these pages fell back to the summary: ${missing.join(', ')}`);
+}
+
 if (problems.length) {
   console.error('postbuild-seo: found problems:\n - ' + problems.join('\n - '));
   process.exit(1);
 }
 console.log(
-  `postbuild-seo: wrote ${routes.length} pages, ${redirects.length} redirect stub(s), 404.html, _redirects and sitemap.xml to ${path.relative(root, distDir) || '.'}`,
+  `postbuild-seo: wrote ${routes.length} pages (${rendered.size} with full page text), ${redirects.length} redirect stub(s), 404.html, _redirects and sitemap.xml to ${path.relative(root, distDir) || '.'}`,
 );

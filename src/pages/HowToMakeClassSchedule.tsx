@@ -33,7 +33,64 @@ const HowToMakeClassSchedule = () => {
             Creating a clear class schedule is one of the best ways to stay organized during the school semester. Whether you're a college student managing lectures and labs or a teacher planning classes, a well-structured weekly schedule helps you avoid conflicts and manage your time effectively.
           </p>
           <p className="text-muted-foreground text-base leading-relaxed mb-10">
-            In this guide, you'll learn how to create a class schedule step-by-step — and how to use a simple online schedule maker to visualize your week.
+            In this guide, you'll see what a class schedule looks like, learn how to make a class or school schedule step-by-step, and how to use a simple online schedule maker to visualize your week.
+          </p>
+
+          <div className="not-prose rounded-xl border border-primary/30 bg-primary/5 p-5 mb-10">
+            <p className="font-semibold text-foreground mb-1">Want to skip ahead?</p>
+            <p className="text-muted-foreground text-sm mb-3">
+              Our <Link to="/classroom-schedule-maker" className="text-primary hover:underline">free class schedule maker</Link> builds your week as you type, flags conflicts, and adds every class to Google or Apple Calendar.
+            </p>
+            <Link to="/classroom-schedule-maker">
+              <Button className="rounded-full">Open the class schedule maker <ArrowRight className="h-4 w-4 ml-1" /></Button>
+            </Link>
+          </div>
+
+          <h2 className="text-2xl font-semibold mt-10 mb-4">What Is a Class Schedule?</h2>
+          <p className="text-muted-foreground leading-relaxed mb-3">
+            A class schedule is a weekly timetable of every class you take or teach: which days each class meets, its start and end times, and where it is held. It's usually drawn as a grid with the days across the top and the times down the side, so you can see your whole week at a glance.
+          </p>
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            Here are three common class schedule examples.
+          </p>
+
+          <h3 className="text-lg font-semibold mt-6 mb-2">College class schedule example</h3>
+          <p className="text-muted-foreground leading-relaxed mb-3">
+            College classes usually meet on a Monday/Wednesday/Friday or Tuesday/Thursday pattern, with labs in longer single blocks.
+          </p>
+          <div className="overflow-x-auto mb-6">
+            <table className="w-full text-sm border border-border rounded-lg">
+              <thead className="bg-muted/50"><tr><th className="p-2 text-left">Class</th><th className="p-2 text-left">Days</th><th className="p-2 text-left">Time</th><th className="p-2 text-left">Room</th></tr></thead>
+              <tbody className="text-muted-foreground">
+                <tr className="border-t border-border"><td className="p-2">Calculus II</td><td className="p-2">Mon, Wed, Fri</td><td className="p-2">9:00–9:50 AM</td><td className="p-2">Science Hall 204</td></tr>
+                <tr className="border-t border-border"><td className="p-2">Intro to Psychology</td><td className="p-2">Tue, Thu</td><td className="p-2">10:00–11:15 AM</td><td className="p-2">Brooks 110</td></tr>
+                <tr className="border-t border-border"><td className="p-2">English Composition</td><td className="p-2">Mon, Wed, Fri</td><td className="p-2">11:00–11:50 AM</td><td className="p-2">Humanities 3</td></tr>
+                <tr className="border-t border-border"><td className="p-2">Chemistry Lab</td><td className="p-2">Wed</td><td className="p-2">2:00–4:50 PM</td><td className="p-2">Chem Bldg 12</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="text-lg font-semibold mt-6 mb-2">High school schedule example</h3>
+          <p className="text-muted-foreground leading-relaxed mb-3">
+            Most high schools run the same periods every day, or alternate two sets of longer blocks on A and B days.
+          </p>
+          <div className="overflow-x-auto mb-6">
+            <table className="w-full text-sm border border-border rounded-lg">
+              <thead className="bg-muted/50"><tr><th className="p-2 text-left">Period</th><th className="p-2 text-left">Time</th><th className="p-2 text-left">Class</th></tr></thead>
+              <tbody className="text-muted-foreground">
+                <tr className="border-t border-border"><td className="p-2">1</td><td className="p-2">8:00–8:50 AM</td><td className="p-2">Algebra II</td></tr>
+                <tr className="border-t border-border"><td className="p-2">2</td><td className="p-2">8:55–9:45 AM</td><td className="p-2">Biology</td></tr>
+                <tr className="border-t border-border"><td className="p-2">3</td><td className="p-2">9:50–10:40 AM</td><td className="p-2">English 10</td></tr>
+                <tr className="border-t border-border"><td className="p-2">Lunch</td><td className="p-2">10:45–11:20 AM</td><td className="p-2">—</td></tr>
+                <tr className="border-t border-border"><td className="p-2">4</td><td className="p-2">11:25 AM–12:15 PM</td><td className="p-2">U.S. History</td></tr>
+                <tr className="border-t border-border"><td className="p-2">5</td><td className="p-2">12:20–1:10 PM</td><td className="p-2">Spanish II</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="text-lg font-semibold mt-6 mb-2">Teacher schedule example</h3>
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            A teacher's schedule lists the classes they teach plus planning periods, duties and office hours, for example: Period 1 Biology (Room 12), Period 2 planning, Period 3 Biology, lunch duty, Period 5 AP Biology, and office hours Tuesday and Thursday after school. Elementary teachers often use a daily block schedule instead; see our <Link to="/blog/classroom-schedule-maker-elementary" className="text-primary hover:underline">elementary classroom schedule maker</Link>.
           </p>
 
           {/* Section 1 */}
@@ -126,6 +183,18 @@ const HowToMakeClassSchedule = () => {
           </ul>
 
           {/* Section 7 */}
+          <h2 className="text-2xl font-semibold mt-10 mb-4">How to Make a School Schedule (High School and Middle School)</h2>
+          <p className="text-muted-foreground leading-relaxed mb-3">
+            School schedules follow fixed periods rather than a college-style week, so the steps are slightly different:
+          </p>
+          <ol className="list-decimal list-inside space-y-2 text-muted-foreground mb-6">
+            <li><strong className="text-foreground">Copy your school's bell schedule.</strong> Write down when each period starts and ends, including lunch and passing time.</li>
+            <li><strong className="text-foreground">Put one class in each period.</strong> Add the room number and teacher so you know where to go.</li>
+            <li><strong className="text-foreground">Handle A/B or block days.</strong> If your school alternates days, list your A-day classes and B-day classes separately.</li>
+            <li><strong className="text-foreground">Add what happens after school.</strong> Sports, clubs, a job and homework time belong on the same schedule so you can see your real week.</li>
+            <li><strong className="text-foreground">Keep it where you'll see it.</strong> Save it as your phone's lock screen or add it to your calendar for the first weeks of the term.</li>
+          </ol>
+
           <h2 className="text-2xl font-semibold mt-10 mb-4">Use an Online Class Schedule Maker</h2>
           <p className="text-muted-foreground leading-relaxed mb-3">
             Instead of drawing your schedule manually or wrestling with a spreadsheet, you can use an online class schedule maker to instantly generate a visual weekly schedule. Tools like ClassroomBuilder let you add classes, detect conflicts, compare backup plans, and send the result to your calendar or lock screen in a couple of minutes.

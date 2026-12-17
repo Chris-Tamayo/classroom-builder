@@ -20,7 +20,7 @@ const Builder = () => {
             <h1 className="text-3xl font-bold sm:text-4xl">Free Class Schedule Maker</h1>
           </div>
           <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed text-sm">
-            Make your weekly class schedule in a couple of minutes. Add each class with its days, times and room, see the whole week on a color-coded grid, and catch overlaps before registration. Then add it to Google Calendar or Apple Calendar, save it as your phone or laptop wallpaper, print it, or share a link. Free, no account, and nothing is uploaded.
+            Make your weekly class schedule in a couple of minutes with this free schedule builder and class schedule generator. Add each class with its days, times and room, see the whole week on a color-coded grid, and catch overlaps before registration. Then add it to Google Calendar or Apple Calendar, save it as your phone or laptop wallpaper, print it, or share a link. Free, no account, and nothing is uploaded.
           </p>
         </header>
 
