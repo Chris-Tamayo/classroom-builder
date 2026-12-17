@@ -18,6 +18,14 @@ const HowToGroupStudents = () => {
           <p className="text-muted-foreground max-w-2xl mx-auto">
             A practical guide for teachers who want to create fair, varied student groups — without spending prep time on it.
           </p>
+          <div className="mt-6 inline-flex flex-col items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-5 py-4">
+            <p className="text-sm text-muted-foreground">
+              Need groups right now? Paste your class list into our free <Link to="/random-group-generator" className="text-primary underline underline-offset-2">random group generator</Link>.
+            </p>
+            <Link to="/random-group-generator" className="inline-flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+              Open the random group maker <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </header>
 
         {/* Article body */}
